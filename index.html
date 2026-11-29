@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="theme-color" content="#10130f"><title>FORGE MANIT — Member access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-visual"><div class="brand"><span class="brand-mark">F</span><span>FORGE <b>MANIT</b></span></div><div class="visual-copy"><p class="eyebrow">MANIT BHOPAL · CAMPUS FITNESS</p><h1>Train with<br><em>purpose.</em></h1><p>A stronger campus starts with one more rep. Book your floor time, track your progress, and show up for yourself.</p><div class="trust-row"><span>● Campus-only access</span><span>● Open 6AM — 10PM</span></div></div><div class="visual-stamp">EST.<br><strong>2026</strong></div></section>
+    <section class="auth-form-wrap"><div class="auth-form"><div class="mobile-brand brand"><span class="brand-mark">F</span><span>FORGE <b>MANIT</b></span></div><div class="form-kicker">MEMBER ACCESS</div><h2>Welcome back.</h2><p class="form-sub">Sign in to manage your sessions and progress.</p><div class="role-switch" role="tablist"><button class="role active" data-role="member">Member</button><button class="role" data-role="admin">Admin</button></div><form id="loginForm"><label>Email address<input id="email" type="email" placeholder="you@manit.ac.in" required></label><label>Password<input id="password" type="password" placeholder="Enter your password" minlength="6" required></label><div class="form-row"><label class="check"><input type="checkbox"> Remember me</label><a href="#" id="forgot">Forgot password?</a></div><button class="primary-button" type="submit">Sign in <span>↗</span></button><p class="form-message" id="message"></p></form><div class="divider"><span>New to Forge?</span></div><a class="secondary-button" href="register/index.html">Create an account <span>+</span></a><p class="small-note">Admin access is restricted to the gym owner.</p></div></section>
+  </main>
+  <script>
+    const roles=document.querySelectorAll('.role');let selectedRole='member';roles.forEach(btn=>btn.addEventListener('click',()=>{roles.forEach(item=>item.classList.remove('active'));btn.classList.add('active');selectedRole=btn.dataset.role}));
+    const message=document.getElementById('message');document.getElementById('forgot').addEventListener('click',e=>{e.preventDefault();message.textContent='Ask the gym desk to reset your password.'});
+    document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();message.textContent='Signing you in…';const payload={email:email.value.trim(),password:password.value,role:selectedRole};try{const response=await fetch('/api/auth/signin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok)throw Error(data.error);localStorage.setItem('forgeSession',JSON.stringify(data));location.href='dashboard/index.html'}catch(error){if(location.protocol==='file:'){const user={name:email.value.split('@')[0],email:email.value,role:selectedRole};localStorage.setItem('forgeSession',JSON.stringify({token:'offline-demo',user}));location.href='dashboard/index.html'}else message.textContent=error.message||'Could not sign in.'}});
+  </script>
+</body>
+<script>document.getElementById('email').placeholder='you@stu.manit.ac.in';document.querySelector('.form-sub').textContent='Sign in with your MANIT student email.';</script>
+</html>

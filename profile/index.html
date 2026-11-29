@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111622">
+  <title>My profile — FORGE MANIT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../dashboard/index.html"><span class="mark">F</span>FORGE <b>MANIT</b></a>
+    <nav><a href="../dashboard/index.html">Dashboard</a><a href="../settings/index.html">Settings</a><button id="logout">Log out</button></nav>
+  </header>
+  <main>
+    <section class="cover">
+      <div class="cover-content"><div class="profile-avatar" id="avatar">MS</div><div><p class="eyebrow">MANIT BHOPAL · MEMBER</p><h1 id="profileName">Your profile</h1><p id="profileEmail"></p></div></div>
+      <span class="cover-tag">YOUR TRAINING STORY</span>
+    </section>
+    <section class="profile-grid">
+      <article class="card about">
+        <div class="card-head"><div><p class="eyebrow">ABOUT YOU</p><h2>Profile details</h2></div><button id="edit" type="button">Edit profile <span>↗</span></button></div>
+        <p id="bio" class="bio">Tell your training community what you are working toward.</p>
+        <div class="details"><span><small>BRANCH</small><strong id="branch">Not added</strong></span><span><small>YEAR</small><strong id="year">Not added</strong></span><span><small>MEMBER SINCE</small><strong id="since">Today</strong></span></div>
+        <div class="goal-card"><span class="goal-mark">✦</span><div><small>YOUR CURRENT FOCUS</small><strong id="trainingGoalDisplay">Choose a goal that feels right</strong></div></div>
+      </article>
+      <article class="card activity">
+        <p class="eyebrow">YOUR PRESENCE</p><h2>Activity snapshot</h2>
+        <div class="activity-stat"><strong id="sessionCount">0</strong><span>booked sessions</span></div>
+        <div class="activity-stat"><strong id="streak">0</strong><span>day streak</span></div>
+        <div class="activity-stat"><strong id="weeklySessions">0</strong><span>workouts this week</span></div>
+        <p class="muted">Your personal data is private to you and gym administrators.</p>
+      </article>
+    </section>
+    <p class="profile-notice" id="profileNotice" role="status" hidden></p>
+  </main>
+  <dialog id="editor">
+    <form method="dialog" id="profileForm">
+      <p class="eyebrow">MAKE IT YOURS</p><h2>Edit profile</h2>
+      <label>Name<input id="name" required maxlength="100"></label>
+      <label>Bio<textarea id="bioInput" maxlength="140"></textarea></label>
+      <div class="form-grid"><label>Branch<input id="branchInput" placeholder="CSE" maxlength="80"></label><label>Year<input id="yearInput" placeholder="3rd year" maxlength="40"></label></div>
+      <label>Training focus<select id="trainingGoal"><option value="">Choose a focus</option><option value="Build strength">Build strength</option><option value="Improve endurance">Improve endurance</option><option value="Move more consistently">Move more consistently</option><option value="Improve mobility">Improve mobility</option><option value="General fitness">General fitness</option></select></label>
+      <section class="notification-settings">
+        <p class="eyebrow">SESSION TEXT ALERTS</p>
+        <label>Mobile number<input id="phoneInput" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" required></label>
+        <label class="sms-toggle"><input id="smsNotifications" type="checkbox"><span><strong>Send me SMS updates</strong><small>Booking confirmation, completed session, reschedule and cancellation alerts.</small></span></label>
+        <p class="form-hint">SMS delivery requires the gym to connect a messaging provider.</p>
+      </section>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="cancel" id="cancelEdit">Cancel</button><button class="save" type="submit">Save changes <span>✓</span></button></div>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>

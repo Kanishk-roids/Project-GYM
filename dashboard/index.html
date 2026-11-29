@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111311">
+  <meta name="description" content="Your MANIT gym schedule, training inspiration, and workout resources in one place.">
+  <title>FORGE MANIT — Gym bookings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand"><span class="brand-mark">F</span><span>FORGE <span class="lime">MANIT</span></span></div>
+      <p class="campus-label">MANIT BHOPAL <span class="status-dot"></span></p>
+      <nav class="primary-nav">
+        <a class="nav-link active" href="#home"><span>⌂</span>Overview</a>
+        <a class="nav-link" href="#book"><span>▣</span>Book a session</a>
+        <a class="nav-link" href="#training-guide"><span>✦</span>Training guide</a>
+        <a class="nav-link" href="#messages"><span>✉</span>Messages</a>
+        <a class="nav-link" href="../profile/index.html"><span>◎</span>My profile</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="nav-link" href="../settings/index.html"><span>⚙</span>Settings</a>
+        <a class="nav-link" href="#help"><span>?</span>Help &amp; rules</a>
+        <div class="mini-profile">
+          <div class="avatar" id="sidebarAvatar">—</div>
+          <div><strong id="sidebarName">Member</strong><small id="sidebarRole">Student member</small></div>
+          <button aria-label="Profile options">•••</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar">
+        <button class="menu-button" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumb"><span>MANIT GYM</span><b>/</b> Member dashboard</div>
+        <div class="top-actions">
+          <button class="icon-button" aria-label="Notifications">♢<i></i></button>
+          <div class="top-avatar" id="topAvatar">—</div>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow" id="todayLabel">YOUR TRAINING HQ</p>
+            <h1><span id="greetingTime">Good morning</span>, <span class="lime" id="welcomeName">Member.</span></h1>
+            <p class="muted" id="welcomeMessage">A little progress today adds up to a stronger you.</p>
+          </div>
+          <div class="identity-card">
+            <span class="fire">✦</span>
+            <div><strong id="streakValue">0 sessions</strong><small id="streakHint">Your next rep starts here</small></div>
+          </div>
+        </section>
+
+        <section class="hero-card">
+          <div class="hero-copy">
+            <p class="eyebrow lime-text" id="heroEyebrow">YOUR NEXT SESSION STARTS HERE</p>
+            <h2 id="heroTitle">Make today<br><em>count.</em></h2>
+            <p class="hero-sub" id="heroSubtitle">Pick a session, show up, and let the work add up.</p>
+            <a href="#book" class="button button-lime">Find your session <span>↗</span></a>
+          </div>
+          <div class="hero-graphic" aria-hidden="true">
+            <div class="orb orb-one"></div><div class="orb orb-two"></div><div class="ring"></div>
+            <span class="graphic-word">TRAIN<br>HARD</span><span class="graphic-number">01</span>
+          </div>
+          <span class="hero-tag"><i></i> BUILT ONE REP AT A TIME</span>
+        </section>
+
+        <section class="motivation-strip" aria-label="Daily motivation">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <div class="quote-copy">
+            <span>DAILY MOTIVATION <span class="quote-count" id="quoteCount">01 / 06</span></span>
+            <p id="motivationText" aria-live="polite">Progress beats perfection. Show up and start.</p>
+          </div>
+          <div class="quote-controls">
+            <button id="newMotivation" class="outline-button" type="button" aria-label="Show another motivational quote">Next quote <span>↗</span></button>
+          </div>
+        </section>
+
+        <section class="section-head" id="book">
+          <div>
+            <p class="eyebrow">BOOK YOUR SPOT</p>
+            <h2>Make room for your next rep.</h2>
+            <p class="muted">Choose a day and an open session. Your category is set by your student account.</p>
+          </div>
+          <button class="outline-button" id="viewAll" type="button">My bookings <span>→</span></button>
+        </section>
+
+        <section class="booking-card" aria-label="Book a gym session">
+          <div class="calendar-panel">
+            <div class="calendar-header">
+              <button id="prev" type="button" aria-label="Previous week">←</button>
+              <strong id="month-name">This week</strong>
+              <button id="next" type="button" aria-label="Next week">→</button>
+            </div>
+            <div class="week-days" id="weekDays"></div>
+            <p class="calendar-hint"><span class="calendar-legend"></span> Today <span>·</span> Past dates are unavailable</p>
+          </div>
+          <div class="slots-panel">
+            <div class="slots-heading">
+              <div><strong id="selectedDate">Today</strong><small>Pick an available time</small></div>
+              <span class="member-category" id="memberCategory">Category: loading…</span>
+              <span class="capacity" id="capacityStatus"><i></i>Live capacity</span>
+            </div>
+            <div class="slot-grid" id="slotGrid"></div>
+            <button class="button button-dark full" id="confirmBooking" type="button" disabled>Confirm booking <span>↗</span></button>
+            <p class="booking-note" id="bookingNote">One reservation per day. Spots update as members book.</p>
+          </div>
+        </section>
+
+        <section class="section-head guide-heading" id="training-guide">
+          <div>
+            <p class="eyebrow">THE FORGE FIELD GUIDE</p>
+            <h2>Train smart. Fuel well.</h2>
+            <p class="muted">Small, practical reminders for your next session.</p>
+          </div>
+          <span class="guide-badge"><span>✦</span> FRESH EVERY DAY</span>
+        </section>
+        <section class="guide-grid" aria-label="Exercise and nutrition tips">
+          <article class="guide-card exercise-card">
+            <div class="guide-card-top"><span class="guide-icon">↗</span><span class="guide-kicker">MOVE BETTER · EXERCISE SPOTLIGHT</span></div>
+            <p class="guide-topic" id="exerciseCategory">MOVEMENT TIP</p>
+            <h3 id="exerciseTitle">Build your reps with control.</h3>
+            <p class="guide-copy" id="exerciseFact">Keep the movement smooth and steady; good form is the foundation for progress.</p>
+            <div class="guide-footer"><span id="exerciseCue">FORM FIRST, LOAD SECOND</span><button type="button" id="nextExercise" aria-label="Show another exercise tip">Next tip <span>↗</span></button></div>
+          </article>
+          <article class="guide-card nutrition-card">
+            <div class="guide-card-top"><span class="guide-icon">+</span><span class="guide-kicker">RECOVER BETTER · NUTRITION NOTE</span></div>
+            <p class="guide-topic" id="nutritionCategory">FUEL &amp; RECOVER</p>
+            <h3 id="nutritionTitle">Recovery is part of training.</h3>
+            <p class="guide-copy" id="nutritionFact">Pair regular meals with enough water through the day to support your training and recovery.</p>
+            <div class="guide-footer"><span id="nutritionCue">KEEP IT SIMPLE &amp; BALANCED</span><button type="button" id="nextNutrition" aria-label="Show another nutrition fact">Next fact <span>↗</span></button></div>
+          </article>
+        </section>
+        <p class="guide-disclaimer">General fitness and nutrition education only. Your needs are individual; ask a qualified professional for personal advice.</p>
+
+        <section class="panel inbox" id="messages">
+          <div class="panel-heading">
+            <div><p class="eyebrow">FROM THE GYM</p><h2>Messages</h2></div>
+            <span class="muted">Updates from your admin</span>
+          </div>
+          <div id="messageList" class="muted">No messages yet.</div>
+        </section>
+        <footer><span>FORGE MANIT · Built for the MANIT community</span><span>Gym timings: 6:00 AM — 10:00 PM</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="mobile-backdrop" id="backdrop"></div>
+  <script src="script.js"></script>
+</body>
+</html>
